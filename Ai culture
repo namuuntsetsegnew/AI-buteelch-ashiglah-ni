@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ухаалаг Суралцагч — Технологиор Амжилтад</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a12;
+    --surface: #12121f;
+    --card: #1a1a2e;
+    --accent1: #7c3aed;
+    --accent2: #06b6d4;
+    --accent3: #f59e0b;
+    --accent4: #10b981;
+    --accent5: #f43f5e;
+    --text: #f0f0ff;
+    --muted: #8888aa;
+    --border: rgba(255,255,255,0.07);
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+background: var(–bg);
+color: var(–text);
+font-family: ‘DM Sans’, sans-serif;
+font-size: 16px;
+line-height: 1.6;
+overflow-x: hidden;
+}
+
+/* ── BACKGROUND MESH ── */
+body::before {
+content: ‘’;
+position: fixed;
+inset: 0;
+background:
+radial-gradient(ellipse 60% 40% at 80% 10%, rgba(124,58,237,.18) 0%, transparent 60%),
+radial-gradient(ellipse 50% 50% at 10% 80%, rgba(6,182,212,.12) 0%, transparent 60%),
+radial-gradient(ellipse 40% 30% at 50% 50%, rgba(245,158,11,.06) 0%, transparent 60%);
+pointer-events: none;
+z-index: 0;
+}
+
+/* ── NOISE TEXTURE ── */
+body::after {
+content: ‘’;
+position: fixed;
+inset: 0;
+background-image: url(“data:image/svg+xml,%3Csvg viewBox=‘0 0 256 256’ xmlns=‘http://www.w3.org/2000/svg’%3E%3Cfilter id=‘n’%3E%3CfeTurbulence type=‘fractalNoise’ baseFrequency=‘0.9’ numOctaves=‘4’ stitchTiles=‘stitch’/%3E%3C/filter%3E%3Crect width=‘100%25’ height=‘100%25’ filter=‘url(%23n)’ opacity=‘0.04’/%3E%3C/svg%3E”);
+pointer-events: none;
+z-index: 0;
+opacity: 0.5;
+}
+
+.wrap { position: relative; z-index: 1; }
+
+/* ── NAV ── */
+nav {
+position: fixed;
+top: 0; left: 0; right: 0;
+z-index: 100;
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 1rem 2rem;
+background: rgba(10,10,18,0.7);
+backdrop-filter: blur(20px);
+border-bottom: 1px solid var(–border);
+}
+
+.nav-logo {
+font-family: ‘Unbounded’, sans-serif;
+font-weight: 900;
+font-size: 1rem;
+background: linear-gradient(135deg, var(–accent1), var(–accent2));
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+letter-spacing: -0.02em;
+}
+
+.nav-links {
+display: flex;
+gap: 2rem;
+list-style: none;
+}
+
+.nav-links a {
+color: var(–muted);
+text-decoration: none;
+font-size: 0.85rem;
+font-weight: 500;
+transition: color .2s;
+}
+
+.nav-links a:hover { color: var(–text); }
+
+/* ── HERO ── */
+.hero {
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+text-align: center;
+padding: 8rem 2rem 4rem;
+}
+
+.hero-badge {
+display: inline-flex;
+align-items: center;
+gap: 0.5rem;
+background: rgba(124,58,237,.15);
+border: 1px solid rgba(124,58,237,.4);
+color: #a78bfa;
+font-size: 0.78rem;
+font-weight: 500;
+padding: 0.4rem 1rem;
+border-radius: 100px;
+margin-bottom: 2rem;
+animation: fadeUp 0.6s ease both;
+}
+
+.hero h1 {
+font-family: ‘Unbounded’, sans-serif;
+font-size: clamp(2.2rem, 7vw, 5.5rem);
+font-weight: 900;
+line-height: 1.05;
+letter-spacing: -0.03em;
+margin-bottom: 1.5rem;
+animation: fadeUp 0.7s ease 0.1s both;
+}
+
+.hero h1 .line1 { display: block; }
+.hero h1 .line2 {
+display: block;
+background: linear-gradient(135deg, var(–accent2) 0%, var(–accent1) 50%, var(–accent3) 100%);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+}
+
+.hero-sub {
+color: var(–muted);
+font-size: 1.1rem;
+max-width: 560px;
+margin-bottom: 2.5rem;
+font-weight: 300;
+animation: fadeUp 0.7s ease 0.2s both;
+}
+
+.hero-cta {
+display: flex;
+gap: 1rem;
+flex-wrap: wrap;
+justify-content: center;
+animation: fadeUp 0.7s ease 0.3s both;
+}
+
+.btn-primary {
+background: linear-gradient(135deg, var(–accent1), var(–accent2));
+color: #fff;
+border: none;
+padding: 0.85rem 2rem;
+border-radius: 12px;
+font-family: ‘DM Sans’, sans-serif;
+font-size: 0.95rem;
+font-weight: 500;
+cursor: pointer;
+text-decoration: none;
+display: inline-block;
+transition: transform .2s, box-shadow .2s;
+box-shadow: 0 0 30px rgba(124,58,237,.3);
+}
+
+.btn-primary:hover {
+transform: translateY(-2px);
+box-shadow: 0 0 50px rgba(124,58,237,.5);
+}
+
+.btn-ghost {
+background: transparent;
+color: var(–muted);
+border: 1px solid var(–border);
+padding: 0.85rem 2rem;
+border-radius: 12px;
+font-family: ‘DM Sans’, sans-serif;
+font-size: 0.95rem;
+cursor: pointer;
+text-decoration: none;
+display: inline-block;
+transition: all .2s;
+}
+
+.btn-ghost:hover { color: var(–text); border-color: rgba(255,255,255,0.2); }
+
+/* ── STATS ── */
+.stats {
+display: flex;
+justify-content: center;
+gap: 3rem;
+padding: 3rem 2rem;
+flex-wrap: wrap;
+border-top: 1px solid var(–border);
+border-bottom: 1px solid var(–border);
+background: rgba(255,255,255,.02);
+animation: fadeUp 0.7s ease 0.4s both;
+}
+
+.stat { text-align: center; }
+
+.stat-num {
+font-family: ‘Unbounded’, sans-serif;
+font-size: 2rem;
+font-weight: 900;
+background: linear-gradient(135deg, var(–accent2), var(–accent1));
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+}
+
+.stat-label { font-size: 0.8rem; color: var(–muted); margin-top: 0.25rem; }
+
+/* ── SECTION ── */
+section { padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
+
+.section-tag {
+font-size: 0.75rem;
+font-weight: 600;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+color: var(–accent2);
+margin-bottom: 0.75rem;
+}
+
+.section-title {
+font-family: ‘Unbounded’, sans-serif;
+font-size: clamp(1.5rem, 4vw, 2.5rem);
+font-weight: 700;
+letter-spacing: -0.03em;
+margin-bottom: 1rem;
+line-height: 1.15;
+}
+
+.section-sub {
+color: var(–muted);
+font-size: 1rem;
+max-width: 600px;
+margin-bottom: 3rem;
+font-weight: 300;
+}
+
+/* ── GOLDEN RULES ── */
+.rules-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: 1.5rem;
+}
+
+.rule-card {
+background: var(–card);
+border: 1px solid var(–border);
+border-radius: 20px;
+padding: 2rem;
+position: relative;
+overflow: hidden;
+transition: transform .3s, border-color .3s, box-shadow .3s;
+cursor: default;
+}
+
+.rule-card::before {
+content: ‘’;
+position: absolute;
+inset: 0;
+border-radius: 20px;
+opacity: 0;
+transition: opacity .3s;
+}
+
+.rule-card:hover { transform: translateY(-4px); }
+
+.rule-card:nth-child(1) { border-top: 2px solid var(–accent1); }
+.rule-card:nth-child(1):hover { box-shadow: 0 20px 60px rgba(124,58,237,.2); border-color: rgba(124,58,237,.4); }
+
+.rule-card:nth-child(2) { border-top: 2px solid var(–accent2); }
+.rule-card:nth-child(2):hover { box-shadow: 0 20px 60px rgba(6,182,212,.2); border-color: rgba(6,182,212,.4); }
+
+.rule-card:nth-child(3) { border-top: 2px solid var(–accent3); }
+.rule-card:nth-child(3):hover { box-shadow: 0 20px 60px rgba(245,158,11,.2); border-color: rgba(245,158,11,.4); }
+
+.rule-card:nth-child(4) { border-top: 2px solid var(–accent4); }
+.rule-card:nth-child(4):hover { box-shadow: 0 20px 60px rgba(16,185,129,.2); border-color: rgba(16,185,129,.4); }
+
+.rule-card:nth-child(5) { border-top: 2px solid var(–accent5); }
+.rule-card:nth-child(5):hover { box-shadow: 0 20px 60px rgba(244,63,94,.2); border-color: rgba(244,63,94,.4); }
+
+.rule-num {
+font-family: ‘Unbounded’, sans-serif;
+font-size: 3rem;
+font-weight: 900;
+opacity: 0.08;
+position: absolute;
+top: 1rem; right: 1.5rem;
+line-height: 1;
+}
+
+.rule-icon { font-size: 2rem; margin-bottom: 1rem; }
+
+.rule-title {
+font-family: ‘Unbounded’, sans-serif;
+font-size: 0.95rem;
+font-weight: 700;
+margin-bottom: 0.75rem;
+letter-spacing: -0.01em;
+}
+
+.rule-desc { color: var(–muted); font-size: 0.9rem; line-height: 1.7; }
+
+.rule-tip {
+margin-top: 1.25rem;
+padding: 0.75rem 1rem;
+border-radius: 10px;
+font-size: 0.82rem;
+font-weight: 500;
+background: rgba(255,255,255,.04);
+border-left: 3px solid currentColor;
+color: var(–muted);
+}
+
+/* ── AI GUIDE ── */
+.ai-section { background: var(–surface); border-radius: 32px; padding: 3rem; margin: 0 auto; max-width: 1100px; }
+
+.ai-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 2rem;
+margin-top: 2.5rem;
+}
+
+.ai-col-title {
+font-family: ‘Unbounded’, sans-serif;
+font-size: 0.85rem;
+font-weight: 700;
+letter-spacing: 0.05em;
+text-transform: uppercase;
+margin-bottom: 1.5rem;
+display: flex;
+align-items: center;
+gap: 0.5rem;
+}
+
+.ai-col-title.wrong { color: var(–accent5); }
+.ai-col-title.right { color: var(–accent4); }
+
+.ai-item {
+display: flex;
+align-items: flex-start;
+gap: 0.75rem;
+padding: 1rem;
+border-radius: 12px;
+margin-bottom: 0.75rem;
+font-size: 0.9rem;
+line-height: 1.5;
+}
+
+.ai-item.bad { background: rgba(244,63,94,.07); border: 1px solid rgba(244,63,94,.15); }
+.ai-item.good { background: rgba(16,185,129,.07); border: 1px solid rgba(16,185,129,.15); }
+
+.ai-item-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 0.1rem; }
+
+/* ── SCHEDULE ── */
+.schedule-wrap { max-width: 1100px; margin: 0 auto; padding: 0 2rem 5rem; }
+
+.schedule-grid {
+display: grid;
+grid-template-columns: auto 1fr;
+gap: 0 1.5rem;
+}
+
+.sch-row {
+display: contents;
+}
+
+.sch-time {
+font-family: ‘Unbounded’, sans-serif;
+font-size: 0.75rem;
+font-weight: 700;
+color: var(–muted);
+padding: 1rem 0;
+text-align: right;
+white-space: nowrap;
+border-right: 2px solid var(–border);
+padding-right: 1.5rem;
+transition: color .2s;
+}
+
+.sch-content {
+padding: 0.75rem 0 0.75rem 0;
+border-bottom: 1px solid var(–border);
+}
+
+.sch-tag {
+display: inline-flex;
+align-items: center;
+gap: 0.4rem;
+padding: 0.4rem 0.9rem;
+border-radius: 100px;
+font-size: 0.82rem;
+font-weight: 500;
+margin-bottom: 0.3rem;
+}
+
+.sch-tag.study { background: rgba(124,58,237,.15); color: #a78bfa; }
+.sch-tag.break { background: rgba(6,182,212,.12); color: #67e8f9; }
+.sch-tag.ai { background: rgba(245,158,11,.12); color: #fcd34d; }
+.sch-tag.rest { background: rgba(16,185,129,.12); color: #6ee7b7; }
+
+.sch-desc { font-size: 0.85rem; color: var(–muted); }
+
+/* ── TIPS MARQUEE ── */
+.marquee-section {
+overflow: hidden;
+padding: 2rem 0;
+border-top: 1px solid var(–border);
+border-bottom: 1px solid var(–border);
+background: rgba(255,255,255,.015);
+}
+
+.marquee-track {
+display: flex;
+gap: 2rem;
+animation: marquee 25s linear infinite;
+width: max-content;
+}
+
+.marquee-item {
+display: flex;
+align-items: center;
+gap: 0.75rem;
+white-space: nowrap;
+font-size: 0.9rem;
+color: var(–muted);
+padding: 0 1rem;
+}
+
+.marquee-dot {
+width: 6px; height: 6px;
+border-radius: 50%;
+background: var(–accent1);
+flex-shrink: 0;
+}
+
+/* ── POMODO ── */
+.pomodoro-card {
+background: var(–card);
+border: 1px solid var(–border);
+border-radius: 24px;
+padding: 2.5rem;
+text-align: center;
+max-width: 400px;
+}
+
+.timer-display {
+font-family: ‘Unbounded’, sans-serif;
+font-size: 4.5rem;
+font-weight: 900;
+letter-spacing: -0.04em;
+background: linear-gradient(135deg, var(–accent1), var(–accent2));
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+margin: 1.5rem 0;
+line-height: 1;
+}
+
+.timer-label { font-size: 0.85rem; color: var(–muted); font-weight: 300; }
+
+.timer-controls {
+display: flex;
+gap: 1rem;
+justify-content: center;
+margin-top: 1.5rem;
+}
+
+.timer-btn {
+background: rgba(255,255,255,.06);
+border: 1px solid var(–border);
+color: var(–text);
+font-family: ‘DM Sans’, sans-serif;
+font-size: 0.9rem;
+font-weight: 500;
+padding: 0.65rem 1.5rem;
+border-radius: 10px;
+cursor: pointer;
+transition: all .2s;
+}
+
+.timer-btn:hover { background: rgba(255,255,255,.1); }
+
+.timer-btn.active {
+background: linear-gradient(135deg, var(–accent1), var(–accent2));
+border-color: transparent;
+box-shadow: 0 0 20px rgba(124,58,237,.4);
+}
+
+.timer-progress {
+width: 100%;
+height: 4px;
+background: rgba(255,255,255,.06);
+border-radius: 100px;
+margin-top: 1.5rem;
+overflow: hidden;
+}
+
+.timer-progress-bar {
+height: 100%;
+background: linear-gradient(90deg, var(–accent1), var(–accent2));
+border-radius: 100px;
+transition: width 1s linear;
+width: 100%;
+}
+
+.timer-mode-btns {
+display: flex;
+gap: 0.5rem;
+justify-content: center;
+margin-bottom: 0.5rem;
+}
+
+.mode-btn {
+background: transparent;
+border: 1px solid var(–border);
+color: var(–muted);
+font-family: ‘DM Sans’, sans-serif;
+font-size: 0.78rem;
+padding: 0.35rem 0.9rem;
+border-radius: 8px;
+cursor: pointer;
+transition: all .2s;
+}
+
+.mode-btn.active-mode { border-color: var(–accent2); color: var(–accent2); background: rgba(6,182,212,.08); }
+
+/* ── CHECKLIST ── */
+.checklist-wrap { display: flex; flex-direction: column; gap: 0.75rem; }
+
+.check-item {
+display: flex;
+align-items: center;
+gap: 1rem;
+padding: 1rem 1.25rem;
+background: var(–card);
+border: 1px solid var(–border);
+border-radius: 14px;
+cursor: pointer;
+transition: all .2s;
+user-select: none;
+}
+
+.check-item:hover { border-color: rgba(124,58,237,.3); }
+
+.check-item.checked { opacity: 0.5; }
+.check-item.checked .check-text { text-decoration: line-through; }
+
+.check-box {
+width: 22px; height: 22px;
+border-radius: 7px;
+border: 2px solid rgba(255,255,255,.2);
+flex-shrink: 0;
+display: flex;
+align-items: center;
+justify-content: center;
+transition: all .2s;
+}
+
+.check-item.checked .check-box {
+background: linear-gradient(135deg, var(–accent1), var(–accent2));
+border-color: transparent;
+}
+
+.check-icon { font-size: 0.8rem; opacity: 0; transition: opacity .2s; }
+.check-item.checked .check-icon { opacity: 1; }
+
+.check-text { font-size: 0.9rem; font-weight: 400; }
+.check-badge {
+margin-left: auto;
+font-size: 0.72rem;
+padding: 0.2rem 0.6rem;
+border-radius: 6px;
+font-weight: 500;
+background: rgba(255,255,255,.05);
+color: var(–muted);
+}
+
+/* ── TWO COL ── */
+.two-col {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 2.5rem;
+align-items: start;
+}
+
+/* ── QUOTE ── */
+.quote-block {
+margin: 5rem auto;
+max-width: 800px;
+padding: 0 2rem;
+text-align: center;
+}
+
+.quote-text {
+font-family: ‘Unbounded’, sans-serif;
+font-size: clamp(1.2rem, 3vw, 2rem);
+font-weight: 700;
+line-height: 1.4;
+letter-spacing: -0.02em;
+margin-bottom: 1rem;
+}
+
+.quote-text span {
+background: linear-gradient(135deg, var(–accent3), var(–accent5));
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+}
+
+.quote-attr { color: var(–muted); font-size: 0.85rem; }
+
+/* ── FOOTER ── */
+footer {
+border-top: 1px solid var(–border);
+padding: 2.5rem 2rem;
+text-align: center;
+color: var(–muted);
+font-size: 0.82rem;
+}
+
+footer strong { color: var(–text); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(24px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes marquee {
+from { transform: translateX(0); }
+to { transform: translateX(-50%); }
+}
+
+/* ── SCROLL REVEAL ── */
+.reveal {
+opacity: 0;
+transform: translateY(30px);
+transition: opacity .6s ease, transform .6s ease;
+}
+
+.reveal.visible {
+opacity: 1;
+transform: translateY(0);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 700px) {
+.nav-links { display: none; }
+.ai-grid { grid-template-columns: 1fr; }
+.two-col { grid-template-columns: 1fr; }
+.stats { gap: 1.5rem; }
+.pomodoro-card { max-width: 100%; }
+}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+
+<!-- NAV -->
+
+<nav>
+  <div class="nav-logo">🎓 UhaalaG</div>
+  <ul class="nav-links">
+    <li><a href="#rules">Алтан дүрэм</a></li>
+    <li><a href="#ai">AI хэрэглээ</a></li>
+    <li><a href="#schedule">Цагийн төлөвлөгөө</a></li>
+    <li><a href="#tools">Хэрэгслүүд</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="hero-badge">✦ Судалгаанд суурилсан зөвлөмжүүд</div>
+  <h1>
+    <span class="line1">Технологиор</span>
+    <span class="line2">Ухаалаг Суралц</span>
+  </h1>
+  <p class="hero-sub">Судалгаанаас харахад оюутнуудын 100% AI хэрэглэдэг. Асуулт нь — чи зөв хэрэглэж байна уу?</p>
+  <div class="hero-cta">
+    <a href="#rules" class="btn-primary">Алтан дүрмүүд →</a>
+    <a href="#tools" class="btn-ghost">Хэрэгслүүд харах</a>
+  </div>
+</section>
+
+<!-- STATS -->
+
+<div class="stats reveal">
+  <div class="stat">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Оюутнуудын AI хэрэглэдэг</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">7-9ц</div>
+    <div class="stat-label">Өдөрт утас харах дундаж</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">56%</div>
+    <div class="stat-label">AI хариугаа шууд ашигладаг</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">1-2ц</div>
+    <div class="stat-label">Суралцахад зарцуулдаг цаг</div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+
+<div class="marquee-section">
+  <div class="marquee-track">
+    <div class="marquee-item"><span class="marquee-dot"></span> Өөрөө бодоод дараа нь шалга</div>
+    <div class="marquee-item"><span class="marquee-dot" style="background:var(--accent2)"></span> Утасны Screen Time тохируул</div>
+    <div class="marquee-item"><span class="marquee-dot" style="background:var(--accent3)"></span> Помодоро аргыг хэрэглэ</div>
+    <div class="marquee-item"><span class="marquee-dot" style="background:var(--accent4)"></span> AI-г багш бол — биш бичигч</div>
+    <div class="marquee-item"><span class="marquee-dot" style="background:var(--accent5)"></span> Цагийн эзэн чи байх ёстой</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Гүнзгий ойлголт — гадаргуун мэдлэгээс дээр</div>
+    <div class="marquee-item"><span class="marquee-dot" style="background:var(--accent2)"></span> Өдөрт 3 цаг суралцах зорилго тавь</div>
+    <div class="marquee-item"><span class="marquee-dot" style="background:var(--accent3)"></span> Өөрөө бодоод дараа нь шалга</div>
+    <div class="marquee-item"><span class="marquee-dot" style="background:var(--accent4)"></span> Утасны Screen Time тохируул</div>
+    <div class="marquee-item"><span class="marquee-dot" style="background:var(--accent5)"></span> Помодоро аргыг хэрэглэ</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> AI-г багш бол — биш бичигч</div>
+    <div class="marquee-item"><span class="marquee-dot" style="background:var(--accent2)"></span> Цагийн эзэн чи байх ёстой</div>
+  </div>
+</div>
+
+<!-- GOLDEN RULES -->
+
+<section id="rules">
+  <div class="section-tag">✦ Алтан дүрмүүд</div>
+  <h2 class="section-title">Амжилтын Алтан 5 Дүрэм</h2>
+  <p class="section-sub">Судалгааны үр дүнд үндэслэн боловсруулсан, өдөр тутмын суралцах үйл ажиллагааг сайжруулах дүрмүүд.</p>
+
+  <div class="rules-grid reveal">
+
+```
+<div class="rule-card">
+  <div class="rule-num">01</div>
+  <div class="rule-icon">⏱️</div>
+  <div class="rule-title">2 Цагийн Хязгаар</div>
+  <p class="rule-desc">Утасны хэрэглээг өдөрт 2 цагаар хязгаарла. Судалгаанаас 60% нь 7-9 цаг утас хэрэглэдэг — энэ нь сурах цагийг "идэж" байна.</p>
+  <div class="rule-tip" style="color: #a78bfa; border-color: #7c3aed;">💡 Screen Time → App Limits тохиргоог идэвхжүүл</div>
+</div>
+
+<div class="rule-card">
+  <div class="rule-num">02</div>
+  <div class="rule-icon">🧠</div>
+  <div class="rule-title">Өөрөө Бод, Дараа нь AI</div>
+  <p class="rule-desc">Асуудлыг эхлээд өөрөө шийдвэрлэхийг хичээ. Зөвхөн шалгах, гүнзгийрүүлэх зорилгоор AI ашигла. Бие даасан сэтгэлгээ л чамайг ялгаатай болгоно.</p>
+  <div class="rule-tip" style="color: #67e8f9; border-color: #06b6d4;">💡 Хариултаа бичсэний дараа л AI-с шалга</div>
+</div>
+
+<div class="rule-card">
+  <div class="rule-num">03</div>
+  <div class="rule-icon">⚖️</div>
+  <div class="rule-title">1:3 Харьцааны Дүрэм</div>
+  <p class="rule-desc">Суралцахад зарцуулах цаг утас хэрэглээний 1/3-с багагүй байх ёстой. Одоогоор энэ харьцаа 1:5 байна — эрс тэнцвэргүй.</p>
+  <div class="rule-tip" style="color: #fcd34d; border-color: #f59e0b;">💡 Зорилго: өдөрт 3+ цаг бодит суралцалт</div>
+</div>
+
+<div class="rule-card">
+  <div class="rule-num">04</div>
+  <div class="rule-icon">🤖</div>
+  <div class="rule-title">AI-г Багш Бол</div>
+  <p class="rule-desc">AI-г даалгавар гүйцэтгүүлэх биш, мэдлэг олж авах хэрэгсэл болго. "Надад тайлбарла" гэж хэлж сур — "бич" гэж биш.</p>
+  <div class="rule-tip" style="color: #6ee7b7; border-color: #10b981;">💡 "Яагаад?" гэж асуух нь "бич" гэхээс дээр</div>
+</div>
+
+<div class="rule-card">
+  <div class="rule-num">05</div>
+  <div class="rule-icon">🎯</div>
+  <div class="rule-title">Цагийн Эзэн Бол</div>
+  <p class="rule-desc">Өдрийн цагаа урьдчилан төлөвлө. Утас биш, чи удир. 20-22 насны энэ үе бол ирээдүйгээ тодорхойлох хамгийн чухал цаг.</p>
+  <div class="rule-tip" style="color: #fda4af; border-color: #f43f5e;">💡 Өглөө тэргүүлэх 3 зорилгоо тодорхойл</div>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- AI GUIDE -->
+
+<div class="ai-section reveal" id="ai">
+  <div class="section-tag">✦ AI Хэрэглээний Гарын Авлага</div>
+  <h2 class="section-title">Зөв ба Буруу AI Хэрэглээ</h2>
+  <p class="section-sub">Судалгаанаас 56.3% нь AI хариугаа шууд/бага засварлан ашигладаг. Доорх жишээнүүдийг харьцуулж үз.</p>
+
+  <div class="ai-grid">
+    <div>
+      <div class="ai-col-title wrong">❌ Буруу хэрэглээ</div>
+      <div class="ai-item bad">
+        <span class="ai-item-icon">😞</span>
+        <span>"Энэ даалгаврыг надад бич" гэж хэлэх — мэдлэг огт хуримтлагдахгүй</span>
+      </div>
+      <div class="ai-item bad">
+        <span class="ai-item-icon">😞</span>
+        <span>AI хариугаа шалгалгүй шууд copy-paste хийх — алдаатай мэдээлэл дамжих эрсдэл</span>
+      </div>
+      <div class="ai-item bad">
+        <span class="ai-item-icon">😞</span>
+        <span>AI-д бүх асуудлаа шийдүүлэх — бие даасан сэтгэлгээ хөгждөггүй</span>
+      </div>
+      <div class="ai-item bad">
+        <span class="ai-item-icon">😞</span>
+        <span>Ойлгохгүй байгаа сэдвийг ойлгохгүйгээр дуусгах — гадаргуун мэдлэг</span>
+      </div>
+    </div>
+
+```
+<div>
+  <div class="ai-col-title right">✅ Зөв хэрэглээ</div>
+  <div class="ai-item good">
+    <span class="ai-item-icon">😊</span>
+    <span>"Энэ ойлголтыг энгийн жишээгээр тайлбарла" — ойлголтоо гүнзгийрүүл</span>
+  </div>
+  <div class="ai-item good">
+    <span class="ai-item-icon">😊</span>
+    <span>Өөрийн бичсэн хариулт зөв эсэхийг AI-аар шалгуул — идэвхтэй суралцалт</span>
+  </div>
+  <div class="ai-item good">
+    <span class="ai-item-icon">😊</span>
+    <span>AI-тай харилцан ярилцаж ойлголтоо баяжуул — асуулт тавьж сур</span>
+  </div>
+  <div class="ai-item good">
+    <span class="ai-item-icon">😊</span>
+    <span>AI-н хариултыг шүүмжлэлтэйгээр унш — зөвдүүлэн, буруутгаж үз</span>
+  </div>
+</div>
+```
+
+  </div>
+</div>
+
+<!-- SCHEDULE -->
+
+<section id="schedule">
+  <div class="section-tag">✦ Цагийн Менежмент</div>
+  <h2 class="section-title">Оюутны Идеал Өдрийн Загвар</h2>
+  <p class="section-sub">Судалгааны үр дүнд үндэслэн суралцах цагийг оновчтой хуваарилсан өдрийн загвар.</p>
+
+  <div class="schedule-wrap reveal" style="padding: 0; max-width: 100%;">
+    <div class="schedule-grid">
+
+```
+  <div class="sch-row">
+    <div class="sch-time">07:00</div>
+    <div class="sch-content">
+      <span class="sch-tag study">📚 Суралцалт</span>
+      <div class="sch-desc">Өглөөний идэвхтэй суралцалт — тархи хамгийн сэргэг байдаг цаг. Утасгүй.</div>
+    </div>
+  </div>
+
+  <div class="sch-row">
+    <div class="sch-time">09:00</div>
+    <div class="sch-content">
+      <span class="sch-tag ai">🤖 AI шалгалт</span>
+      <div class="sch-desc">Өөрийн хийсэн ажлаа AI-аар шалгуул, нэмэлт тайлбар ав. 30 минут хүртэл.</div>
+    </div>
+  </div>
+
+  <div class="sch-row">
+    <div class="sch-time">09:30</div>
+    <div class="sch-content">
+      <span class="sch-tag study">📚 Суралцалт</span>
+      <div class="sch-desc">Дараагийн сэдэв. Помодоро арга: 25 мин суралц → 5 мин амар.</div>
+    </div>
+  </div>
+
+  <div class="sch-row">
+    <div class="sch-time">12:00</div>
+    <div class="sch-content">
+      <span class="sch-tag break">☀️ Завсарлага</span>
+      <div class="sch-desc">Хоол идэж, 30 минут чөлөөтэй — утас харж болно.</div>
+    </div>
+  </div>
+
+  <div class="sch-row">
+    <div class="sch-time">13:00</div>
+    <div class="sch-content">
+      <span class="sch-tag study">📚 Суралцалт</span>
+      <div class="sch-desc">Үдийн суралцалт. Гүнзгий ойлгох шаарддаг сэдвүүдэд анхаар.</div>
+    </div>
+  </div>
+
+  <div class="sch-row">
+    <div class="sch-time">16:00</div>
+    <div class="sch-content">
+      <span class="sch-tag break">🏃 Идэвхтэй амрах</span>
+      <div class="sch-desc">Биеийн тамир, агаарт гарах. Тархийг сэргээх хамгийн сайн арга.</div>
+    </div>
+  </div>
+
+  <div class="sch-row">
+    <div class="sch-time">17:30</div>
+    <div class="sch-content">
+      <span class="sch-tag ai">🤖 Давтах + AI</span>
+      <div class="sch-desc">Өдрийн сурсан зүйлсийг давтаж, AI-г ашиглан нэгтгэл хий.</div>
+    </div>
+  </div>
+
+  <div class="sch-row">
+    <div class="sch-time">19:00</div>
+    <div class="sch-content">
+      <span class="sch-tag rest">🌙 Чөлөөт цаг</span>
+      <div class="sch-desc">Амрах, нийгмийн сүлжээ. Утасны хэрэглээ 2 цагаас хэтрэхгүй байх.</div>
+    </div>
+  </div>
+
+  <div class="sch-row">
+    <div class="sch-time">21:30</div>
+    <div class="sch-content">
+      <span class="sch-tag rest">😴 Утасгүй</span>
+      <div class="sch-desc">Унтахаасаа 30 минутын өмнө утасаа тавь. Чанартай нойр = чанартай суралцалт.</div>
+    </div>
+  </div>
+
+</div>
+```
+
+  </div>
+</section>
+
+<!-- TOOLS -->
+
+<section id="tools">
+  <div class="section-tag">✦ Интерактив Хэрэгслүүд</div>
+  <h2 class="section-title">Өнөөдрийн Багц</h2>
+  <p class="section-sub">Помодоро таймер болон өдрийн хяналтын жагсаалтыг ашиглан суралцалтаа удир.</p>
+
+  <div class="two-col reveal">
+
+```
+<!-- POMODORO -->
+<div>
+  <h3 style="font-family:'Unbounded',sans-serif; font-size:1rem; font-weight:700; margin-bottom:1.5rem; letter-spacing:-0.01em;">🍅 Помодоро Таймер</h3>
+  <div class="pomodoro-card">
+    <div class="timer-mode-btns">
+      <button class="mode-btn active-mode" onclick="setMode('focus',25)">Суралцах</button>
+      <button class="mode-btn" onclick="setMode('short',5)">Богино амрах</button>
+      <button class="mode-btn" onclick="setMode('long',15)">Урт амрах</button>
+    </div>
+    <div class="timer-label" id="timerLabel">Суралцах цаг</div>
+    <div class="timer-display" id="timerDisplay">25:00</div>
+    <div class="timer-progress"><div class="timer-progress-bar" id="progressBar"></div></div>
+    <div class="timer-controls">
+      <button class="timer-btn active" id="startBtn" onclick="toggleTimer()">▶ Эхлэх</button>
+      <button class="timer-btn" onclick="resetTimer()">↺ Дахин</button>
+    </div>
+    <div style="margin-top:1.25rem; font-size:0.8rem; color:var(--muted);">Нийт суралцсан: <strong id="sessionCount" style="color:var(--accent2)">0</strong> давталт</div>
+  </div>
+</div>
+
+<!-- CHECKLIST -->
+<div>
+  <h3 style="font-family:'Unbounded',sans-serif; font-size:1rem; font-weight:700; margin-bottom:1.5rem; letter-spacing:-0.01em;">✅ Өдрийн Хяналт</h3>
+  <div class="checklist-wrap">
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"><span class="check-icon">✓</span></div>
+      <span class="check-text">Утасны Screen Time хязгаар тавив</span>
+      <span class="check-badge">Дүрэм 1</span>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"><span class="check-icon">✓</span></div>
+      <span class="check-text">Даалгаврыг эхлээд өөрөө бодов</span>
+      <span class="check-badge">Дүрэм 2</span>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"><span class="check-icon">✓</span></div>
+      <span class="check-text">Өдөрт 3+ цаг суралцсан</span>
+      <span class="check-badge">Дүрэм 3</span>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"><span class="check-icon">✓</span></div>
+      <span class="check-text">AI-г тайлбарлуулах зорилгоор ашиглав</span>
+      <span class="check-badge">Дүрэм 4</span>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"><span class="check-icon">✓</span></div>
+      <span class="check-text">Маргаашийн цагийн төлөвлөгөө хийв</span>
+      <span class="check-badge">Дүрэм 5</span>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"><span class="check-icon">✓</span></div>
+      <span class="check-text">Унтахаасаа 30 мин өмнө утас тавив</span>
+      <span class="check-badge">Эрүүл мэнд</span>
+    </div>
+  </div>
+  <div style="margin-top:1rem; font-size:0.82rem; color:var(--muted);">Гүйцэтгэсэн: <strong id="checkCount" style="color:var(--accent4)">0</strong> / 6</div>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- QUOTE -->
+
+<div class="quote-block reveal">
+  <div class="quote-text">"Технологи бол <span>гал шиг</span> — зөв ашиглавал дулаацуулна, буруу ашиглавал шатаана."</div>
+  <div class="quote-attr">— Судалгааны дүн шинжилгээнд үндэслэсэн зөвлөмж</div>
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+  <strong>UhaalaG</strong> — Технологиор Ухаалаг Суралцагч · 2024<br>
+  <span style="margin-top:0.5rem; display:block;">Судалгааны үр дүнд үндэслэн боловсруулав · 16 оюутны хариулт</span>
+</footer>
+
+</div><!-- /wrap -->
+
+<script>
+  // ── SCROLL REVEAL ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ── POMODORO ──
+  let duration = 25 * 60;
+  let remaining = duration;
+  let interval = null;
+  let running = false;
+  let sessions = 0;
+  let modeLabel = 'Суралцах цаг';
+
+  function setMode(mode, mins) {
+    clearInterval(interval);
+    running = false;
+    document.getElementById('startBtn').textContent = '▶ Эхлэх';
+    document.getElementById('startBtn').classList.add('active');
+    duration = mins * 60;
+    remaining = duration;
+    modeLabel = mode === 'focus' ? 'Суралцах цаг' : mode === 'short' ? 'Богино амралт' : 'Урт амралт';
+    document.getElementById('timerLabel').textContent = modeLabel;
+    updateDisplay();
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active-mode'));
+    event.target.classList.add('active-mode');
+  }
+
+  function updateDisplay() {
+    const m = Math.floor(remaining / 60).toString().padStart(2,'0');
+    const s = (remaining % 60).toString().padStart(2,'0');
+    document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+    const pct = ((duration - remaining) / duration) * 100;
+    document.getElementById('progressBar').style.width = `${100 - pct}%`;
+  }
+
+  function toggleTimer() {
+    if (running) {
+      clearInterval(interval);
+      running = false;
+      document.getElementById('startBtn').textContent = '▶ Үргэлжлүүлэх';
+      document.getElementById('startBtn').classList.remove('active');
+    } else {
+      running = true;
+      document.getElementById('startBtn').textContent = '⏸ Зогсоох';
+      document.getElementById('startBtn').classList.add('active');
+      interval = setInterval(() => {
+        remaining--;
+        updateDisplay();
+        if (remaining <= 0) {
+          clearInterval(interval);
+          running = false;
+          sessions++;
+          document.getElementById('sessionCount').textContent = sessions;
+          document.getElementById('startBtn').textContent = '▶ Эхлэх';
+          document.getElementById('startBtn').classList.add('active');
+          alert('🎉 Амжилттай! Нэг Помодоро дууссан. Амраарай.');
+          remaining = duration;
+          updateDisplay();
+        }
+      }, 1000);
+    }
+  }
+
+  function resetTimer() {
+    clearInterval(interval);
+    running = false;
+    remaining = duration;
+    document.getElementById('startBtn').textContent = '▶ Эхлэх';
+    document.getElementById('startBtn').classList.add('active');
+    updateDisplay();
+  }
+
+  // ── CHECKLIST ──
+  function toggleCheck(el) {
+    el.classList.toggle('checked');
+    const count = document.querySelectorAll('.check-item.checked').length;
+    document.getElementById('checkCount').textContent = count;
+  }
+</script>
+
+</body>
+</html>
